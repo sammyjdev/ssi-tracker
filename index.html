@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>SSI Tracker — Sammy</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e0f11;
+  --surface: #16181c;
+  --surface2: #1e2128;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #f0f0ee;
+  --muted: #6b7280;
+  --accent: #4ade80;
+  --accent-dim: rgba(74,222,128,0.1);
+  --accent-border: rgba(74,222,128,0.25);
+  --amber: #fbbf24;
+  --amber-dim: rgba(251,191,36,0.1);
+  --amber-border: rgba(251,191,36,0.25);
+  --blue: #60a5fa;
+  --blue-dim: rgba(96,165,250,0.1);
+  --blue-border: rgba(96,165,250,0.25);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167,139,250,0.1);
+  --purple-border: rgba(167,139,250,0.25);
+  --coral: #fb7185;
+  --coral-dim: rgba(251,113,133,0.1);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Syne', sans-serif;
+  min-height: 100vh;
+  padding-bottom: 80px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── TOP BAR ── */
+.top-bar {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(14,15,17,0.94);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.top-left { display: flex; flex-direction: column; gap: 1px; }
+.app-title { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; }
+.app-sub { font-size: 10px; color: var(--muted); font-family: 'DM Mono', monospace; }
+.top-right { display: flex; align-items: center; gap: 8px; }
+.ssi-chip {
+  display: flex; align-items: baseline; gap: 3px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  border-radius: 20px;
+  padding: 5px 12px;
+}
+.ssi-chip .num { font-size: 18px; font-weight: 700; color: var(--accent); font-family: 'DM Mono', monospace; }
+.ssi-chip .denom { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+.sync-btn {
+  width: 32px; height: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-sm);
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 14px;
+  display: flex; align-items: center; justify-content: center;
+  transition: color 0.15s, border-color 0.15s;
+}
+.sync-btn:hover { color: var(--text); border-color: var(--border2); }
+.sync-btn.syncing { animation: spin 1s linear infinite; color: var(--accent); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── SETUP SCREEN ── */
+.setup-screen {
+  max-width: 480px; margin: 0 auto;
+  padding: 32px 16px;
+  display: none; flex-direction: column; gap: 20px;
+}
+.setup-screen.visible { display: flex; }
+.setup-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.setup-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+.setup-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+.setup-desc a { color: var(--blue); text-decoration: none; }
+.setup-desc a:hover { text-decoration: underline; }
+.setup-steps { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.setup-step {
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.step-num {
+  width: 22px; height: 22px; border-radius: 50%;
+  background: var(--accent-dim); border: 1px solid var(--accent-border);
+  color: var(--accent); font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; margin-top: 1px;
+}
+.step-text { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.step-text strong { color: var(--text); font-weight: 600; }
+.setup-input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  outline: none;
+  margin-bottom: 10px;
+}
+.setup-input:focus { border-color: var(--accent); }
+.setup-input::placeholder { color: var(--muted); }
+.btn-primary {
+  width: 100%;
+  background: var(--accent);
+  color: #0e0f11;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.btn-primary:hover { opacity: 0.9; }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.setup-error { font-size: 12px; color: var(--coral); margin-top: 6px; display: none; }
+
+/* ── MAIN ── */
+.main { padding: 14px 16px; max-width: 520px; margin: 0 auto; display: none; }
+.main.visible { display: block; }
+
+/* Date nav */
+.date-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 14px;
+}
+.date-btn {
+  background: var(--surface); border: 1px solid var(--border);
+  color: var(--muted); border-radius: var(--radius-sm);
+  width: 36px; height: 36px; font-size: 16px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: border-color 0.15s, color 0.15s;
+}
+.date-btn:hover { border-color: var(--border2); color: var(--text); }
+.date-center { text-align: center; }
+.date-main { font-size: 15px; font-weight: 700; }
+.date-sub-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 2px; }
+.date-sub { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
+.reset-link {
+  font-size: 11px; color: var(--muted);
+  background: none; border: none; cursor: pointer;
+  font-family: 'Syne', sans-serif; padding: 0; text-decoration: underline;
+}
+.reset-link:hover { color: var(--coral); }
+
+/* Progress ring */
+.progress-section {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px;
+  margin-bottom: 12px;
+}
+.ring-wrap { position: relative; width: 72px; height: 72px; flex-shrink: 0; }
+.ring-wrap svg { transform: rotate(-90deg); display: block; }
+.ring-track { fill: none; stroke: var(--surface2); stroke-width: 5; }
+.ring-fill {
+  fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s cubic-bezier(.4,0,.2,1);
+  stroke-dasharray: 188.5; stroke-dashoffset: 188.5;
+}
+.ring-label {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.ring-pct { font-size: 16px; font-weight: 700; color: var(--accent); font-family: 'DM Mono', monospace; }
+.ring-tiny { font-size: 9px; color: var(--muted); margin-top: 1px; }
+.progress-stats { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stat-box { background: var(--surface2); border-radius: var(--radius-sm); padding: 8px 10px; }
+.stat-val { font-size: 20px; font-weight: 700; color: var(--text); font-family: 'DM Mono', monospace; }
+.stat-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-box.hi .stat-val { color: var(--accent); }
+
+/* SSI update row */
+.ssi-update-row {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 11px 14px;
+  margin-bottom: 12px;
+}
+.ssi-update-row label { font-size: 12px; color: var(--muted); flex: 1; line-height: 1.4; }
+.ssi-input-small {
+  background: var(--surface2); border: 1px solid var(--border2);
+  color: var(--text); font-family: 'DM Mono', monospace;
+  font-size: 14px; font-weight: 600;
+  width: 58px; text-align: center;
+  border-radius: var(--radius-sm); padding: 6px 8px; outline: none;
+}
+.ssi-input-small:focus { border-color: var(--accent); }
+.btn-save {
+  background: var(--accent-dim); border: 1px solid var(--accent-border);
+  color: var(--accent); font-family: 'Syne', sans-serif;
+  font-size: 12px; font-weight: 700; padding: 6px 12px;
+  border-radius: var(--radius-sm); cursor: pointer; transition: background 0.15s;
+}
+.btn-save:hover { background: rgba(74,222,128,0.18); }
+
+/* Pilares */
+.pilar {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); margin-bottom: 10px; overflow: hidden;
+  transition: border-color 0.25s;
+}
+.pilar.all-done { border-color: var(--accent-border); }
+.pilar-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 16px; cursor: pointer; user-select: none;
+}
+.pilar-icon {
+  width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 15px;
+}
+.pilar-meta { flex: 1; min-width: 0; }
+.pilar-name { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pilar-score { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; margin-top: 1px; }
+.pilar-badge {
+  font-size: 11px; font-family: 'DM Mono', monospace; font-weight: 600;
+  padding: 3px 10px; border-radius: 20px; flex-shrink: 0;
+  background: var(--surface2); color: var(--muted);
+}
+.pilar-badge.full { background: var(--accent-dim); color: var(--accent); }
+.chevron { font-size: 10px; color: var(--muted); transition: transform 0.2s; flex-shrink: 0; }
+.pilar.collapsed .chevron { transform: rotate(-90deg); }
+.pilar.collapsed .pilar-tasks { display: none; }
+
+.pilar-tasks { border-top: 1px solid var(--border); }
+.task-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background 0.1s;
+  -webkit-user-select: none; user-select: none;
+}
+.task-item:last-child { border-bottom: none; }
+.task-item:active { background: var(--surface2); }
+.check-box {
+  width: 18px; height: 18px; border-radius: 5px;
+  border: 1.5px solid var(--border2); flex-shrink: 0; margin-top: 2px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+.check-box.checked { background: var(--accent); border-color: var(--accent); }
+.check-box.checked::after {
+  content: '';
+  width: 9px; height: 5px;
+  border-left: 2px solid #0e0f11;
+  border-bottom: 2px solid #0e0f11;
+  transform: rotate(-45deg) translateY(-1px);
+  display: block;
+}
+.task-content { flex: 1; }
+.task-text { font-size: 13px; line-height: 1.5; color: var(--text); transition: color 0.15s; }
+.task-text.done { color: var(--muted); text-decoration: line-through; }
+.task-chips { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.chip {
+  font-size: 10px; font-family: 'DM Mono', monospace;
+  padding: 2px 8px; border-radius: 20px;
+}
+.chip.daily { background: var(--blue-dim); color: var(--blue); border: 1px solid var(--blue-border); }
+.chip.weekly { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber-border); }
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--surface2); border: 1px solid var(--border2);
+  color: var(--text); font-size: 13px; border-radius: 20px;
+  padding: 8px 18px; opacity: 0; pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s; white-space: nowrap; z-index: 200;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.ok { border-color: var(--accent-border); color: var(--accent); }
+.toast.err { border-color: rgba(251,113,133,0.3); color: var(--coral); }
+
+/* Bottom bar */
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(14,15,17,0.95);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--border);
+  padding: 10px 16px;
+  display: flex; justify-content: center; gap: 8px;
+}
+.streak-pill {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 20px; padding: 7px 14px;
+  font-size: 12px; font-family: 'DM Mono', monospace; color: var(--muted);
+}
+.streak-pill .s-val { font-weight: 600; color: var(--text); }
+.streak-pill.hot { border-color: var(--amber-border); }
+.streak-pill.hot .s-val { color: var(--amber); }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-left">
+    <span class="app-title">SSI Tracker</span>
+    <span class="app-sub">linkedin social selling index</span>
+  </div>
+  <div class="top-right">
+    <button class="sync-btn" id="sync-btn" onclick="manualSync()" title="Sincronizar agora">↻</button>
+    <div class="ssi-chip">
+      <span class="num" id="ssi-display">--</span>
+      <span class="denom">/ 100</span>
+    </div>
+  </div>
+</div>
+
+<!-- SETUP SCREEN -->
+<div class="setup-screen" id="setup-screen">
+  <div class="setup-card">
+    <div class="setup-title">Configurar sincronização</div>
+    <div class="setup-desc">
+      Seus dados ficam num <strong>GitHub Gist privado</strong> — acessível de qualquer dispositivo, zero custo.
+    </div>
+    <div class="setup-steps">
+      <div class="setup-step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          Acesse <a href="https://github.com/settings/tokens/new?scopes=gist&description=SSI+Tracker" target="_blank">github.com/settings/tokens</a> e clique em <strong>Generate new token (classic)</strong>
+        </div>
+      </div>
+      <div class="setup-step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          Em <strong>Select scopes</strong>, marque apenas <strong>gist</strong>. Clique em <strong>Generate token</strong>.
+        </div>
+      </div>
+      <div class="setup-step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          Copie o token gerado (começa com <code>ghp_</code>) e cole abaixo.
+        </div>
+      </div>
+    </div>
+    <input class="setup-input" id="token-input" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" spellcheck="false">
+    <div class="setup-error" id="setup-error">Token inválido ou sem permissão de gist.</div>
+    <button class="btn-primary" id="setup-btn" onclick="setupGist()">Conectar e criar Gist</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main" id="main-screen">
+
+  <!-- Date nav -->
+  <div class="date-nav">
+    <button class="date-btn" onclick="shiftDay(-1)">←</button>
+    <div class="date-center">
+      <div class="date-main" id="date-main"></div>
+      <div class="date-sub-row">
+        <span class="date-sub" id="date-sub"></span>
+        <button class="reset-link" onclick="resetDay()">limpar</button>
+      </div>
+    </div>
+    <button class="date-btn" onclick="shiftDay(1)">→</button>
+  </div>
+
+  <!-- Progress ring -->
+  <div class="progress-section">
+    <div class="ring-wrap">
+      <svg width="72" height="72" viewBox="0 0 72 72">
+        <circle class="ring-track" cx="36" cy="36" r="30"/>
+        <circle class="ring-fill" id="ring-fill" cx="36" cy="36" r="30"/>
+      </svg>
+      <div class="ring-label">
+        <span class="ring-pct" id="ring-pct">0%</span>
+        <span class="ring-tiny">hoje</span>
+      </div>
+    </div>
+    <div class="progress-stats">
+      <div class="stat-box hi">
+        <div class="stat-val" id="stat-done">0</div>
+        <div class="stat-lbl">feitas</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-total">0</div>
+        <div class="stat-lbl">total</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-streak">0</div>
+        <div class="stat-lbl">sequência</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-week">0</div>
+        <div class="stat-lbl">esta semana</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SSI update -->
+  <div class="ssi-update-row">
+    <label>Atualizar SSI<br><span style="font-size:10px">linkedin.com/sales/ssi (checar 1x/semana)</span></label>
+    <input class="ssi-input-small" type="number" id="ssi-input" min="0" max="100" placeholder="52">
+    <button class="btn-save" onclick="saveSSI()">salvar</button>
+  </div>
+
+  <!-- Pilares -->
+  <div id="pilares-container"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Bottom bar -->
+<div class="bottom-bar" id="bottom-bar" style="display:none">
+  <div class="streak-pill hot">
+    <span>🔥</span>
+    <span class="s-val" id="sb-streak">0</span>
+    <span>dias seguidos</span>
+  </div>
+  <div class="streak-pill">
+    <span>📅</span>
+    <span class="s-val" id="sb-week">0</span>
+    <span>/ 7 semana</span>
+  </div>
+</div>
+
+<script>
+// ── PILARES CONFIG ──
+const PILARES = [
+  {
+    id: 'find', name: 'Find the right people',
+    icon: '🔍', color: 'var(--blue)', bg: 'var(--blue-dim)',
+    current: 9, target: 18, max: 25,
+    tasks: [
+      { id:'f1', text:'10 conexões novas — Java/Backend eng ou Tech Recruiter (Talent Acquisition Specialist) em empresas US 200+ funcionários', type:'daily', mins:10 },
+      { id:'f2', text:'Salvar 1 busca nova no LinkedIn ("Java Engineer" + United States + 2nd connections)', type:'daily', mins:3 },
+      { id:'f3', text:'Revisar buscas salvas da semana e ajustar filtros', type:'weekly', mins:5 },
+    ]
+  },
+  {
+    id: 'engage', name: 'Engage with insights',
+    icon: '💬', color: 'var(--accent)', bg: 'var(--accent-dim)',
+    current: 11, target: 20, max: 25,
+    tasks: [
+      { id:'e1', text:'5-7 comentários substantivos em posts técnicos de engenheiros US/UK (primeiros 60 min do post)', type:'daily', mins:20 },
+      { id:'e2', text:'1 post próprio com conteúdo técnico real (meta: 3-4x por semana)', type:'daily', mins:15 },
+      { id:'e3', text:'1 artigo longo nativo do LinkedIn (1x por mês)', type:'weekly', mins:60 },
+    ]
+  },
+  {
+    id: 'relate', name: 'Build relationships',
+    icon: '🤝', color: 'var(--amber)', bg: 'var(--amber-dim)',
+    current: 15, target: 21, max: 25,
+    tasks: [
+      { id:'r1', text:'Responder aceites de conexão recentes com mensagem curta (dentro de 48h)', type:'daily', mins:5 },
+      { id:'r2', text:'Comentar nos posts de 1-2 conexões novas dos últimos dias', type:'daily', mins:5 },
+      { id:'r3', text:'Pedir 2 endorsements para ex-colegas (Avangrid, Yubico, Estée Lauder)', type:'weekly', mins:5 },
+    ]
+  },
+  {
+    id: 'brand', name: 'Professional brand',
+    icon: '⭐', color: 'var(--purple)', bg: 'var(--purple-dim)',
+    current: 16.8, target: 23, max: 25,
+    tasks: [
+      { id:'b1', text:'Checar notificações e responder interações no perfil (visualizações, comentários, reações)', type:'daily', mins:5 },
+      { id:'b2', text:'Verificar que headline e featured estão atualizados', type:'weekly', mins:5 },
+    ]
+  }
+];
+
+// ── STATE ──
+let offset = 0;
+let gistId = null;
+let ghToken = null;
+let appData = {};   // { days: { "2025-01-01": { checks:{} } }, ssi: 52 }
+let saveTimer = null;
+let collapsedState = {};
+
+// ── STORAGE (token + gist id only) ──
+function lsGet(k) { try { return localStorage.getItem(k); } catch(e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch(e) {} }
+
+// ── INIT ──
+window.addEventListener('DOMContentLoaded', async () => {
+  ghToken = lsGet('gh_token');
+  gistId  = lsGet('gh_gist_id');
+  if (ghToken && gistId) {
+    showMain();
+    await loadFromGist();
+    render();
+  } else {
+    showSetup();
+  }
+});
+
+function showSetup() {
+  document.getElementById('setup-screen').classList.add('visible');
+  document.getElementById('main-screen').classList.remove('visible');
+  document.getElementById('bottom-bar').style.display = 'none';
+}
+function showMain() {
+  document.getElementById('setup-screen').classList.remove('visible');
+  document.getElementById('main-screen').classList.add('visible');
+  document.getElementById('bottom-bar').style.display = 'flex';
+}
+
+// ── SETUP ──
+async function setupGist() {
+  const token = document.getElementById('token-input').value.trim();
+  if (!token.startsWith('ghp_') && !token.startsWith('github_pat_')) {
+    showError('Token deve começar com ghp_ ou github_pat_');
+    return;
+  }
+  const btn = document.getElementById('setup-btn');
+  btn.disabled = true;
+  btn.textContent = 'Criando gist...';
+  document.getElementById('setup-error').style.display = 'none';
+
+  try {
+    const res = await fetch('https://api.github.com/gists', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'token ' + token,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        description: 'SSI Tracker Data — Sammy',
+        public: false,
+        files: {
+          'ssi-tracker-data.json': {
+            content: JSON.stringify({ days: {}, ssi: 52 })
+          }
+        }
+      })
+    });
+    if (!res.ok) throw new Error('Falha ao criar gist: ' + res.status);
+    const data = await res.json();
+    ghToken = token;
+    gistId  = data.id;
+    lsSet('gh_token', ghToken);
+    lsSet('gh_gist_id', gistId);
+    appData = { days: {}, ssi: 52 };
+    showMain();
+    render();
+    showToast('Gist criado! Dados sincronizados.', 'ok');
+  } catch(e) {
+    showError(e.message || 'Erro ao criar gist. Verifique o token.');
+    btn.disabled = false;
+    btn.textContent = 'Conectar e criar Gist';
+  }
+}
+function showError(msg) {
+  const el = document.getElementById('setup-error');
+  el.textContent = msg;
+  el.style.display = 'block';
+  document.getElementById('setup-btn').disabled = false;
+  document.getElementById('setup-btn').textContent = 'Conectar e criar Gist';
+}
+
+// ── GIST SYNC ──
+async function loadFromGist() {
+  try {
+    const res = await fetch('https://api.github.com/gists/' + gistId, {
+      headers: { 'Authorization': 'token ' + ghToken }
+    });
+    if (!res.ok) return;
+    const gist = await res.json();
+    const raw = gist.files['ssi-tracker-data.json']?.content;
+    if (raw) appData = JSON.parse(raw);
+  } catch(e) {}
+}
+
+async function saveToGist() {
+  if (!ghToken || !gistId) return;
+  const syncBtn = document.getElementById('sync-btn');
+  syncBtn.classList.add('syncing');
+  try {
+    const res = await fetch('https://api.github.com/gists/' + gistId, {
+      method: 'PATCH',
+      headers: {
+        'Authorization': 'token ' + ghToken,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        files: {
+          'ssi-tracker-data.json': {
+            content: JSON.stringify(appData)
+          }
+        }
+      })
+    });
+    if (res.ok) showToast('Salvo ✓', 'ok');
+    else showToast('Erro ao salvar', 'err');
+  } catch(e) {
+    showToast('Sem conexão', 'err');
+  } finally {
+    syncBtn.classList.remove('syncing');
+  }
+}
+
+async function manualSync() {
+  const syncBtn = document.getElementById('sync-btn');
+  syncBtn.classList.add('syncing');
+  await loadFromGist();
+  syncBtn.classList.remove('syncing');
+  render();
+  showToast('Dados atualizados', 'ok');
+}
+
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveToGist, 1500);
+}
+
+// ── DATA ACCESS ──
+function dateKey(off) {
+  const d = new Date();
+  d.setDate(d.getDate() + off);
+  return d.toISOString().slice(0,10);
+}
+function dayData(key) {
+  if (!appData.days) appData.days = {};
+  if (!appData.days[key]) appData.days[key] = { checks: {} };
+  return appData.days[key];
+}
+function isChecked(key, tid) { return !!(dayData(key).checks[tid]); }
+
+function toggle(key, tid) {
+  dayData(key).checks[tid] = !isChecked(key, tid);
+  render();
+  scheduleSave();
+}
+function resetDay() {
+  const key = dateKey(offset);
+  appData.days[key] = { checks: {} };
+  render();
+  scheduleSave();
+}
+function shiftDay(d) {
+  offset += d;
+  if (offset > 0) offset = 0;
+  render();
+}
+function saveSSI() {
+  const val = parseInt(document.getElementById('ssi-input').value);
+  if (isNaN(val) || val < 0 || val > 100) return;
+  appData.ssi = val;
+  document.getElementById('ssi-display').textContent = val;
+  document.getElementById('ssi-input').value = '';
+  scheduleSave();
+  showToast('SSI atualizado: ' + val, 'ok');
+}
+
+// ── STATS ──
+function calcStreak() {
+  const allTasks = PILARES.flatMap(p => p.tasks);
+  const threshold = Math.ceil(allTasks.length * 0.5);
+  let streak = 0;
+  for (let i = 0; i >= -90; i--) {
+    const key = dateKey(i);
+    const checks = dayData(key).checks;
+    const done = Object.values(checks).filter(Boolean).length;
+    if (done >= threshold) streak++;
+    else if (i < 0) break;
+  }
+  return streak;
+}
+function calcWeekDays() {
+  const allTasks = PILARES.flatMap(p => p.tasks);
+  const threshold = Math.ceil(allTasks.length * 0.5);
+  const now = new Date();
+  const dow = now.getDay();
+  let count = 0;
+  for (let i = -dow; i <= 0; i++) {
+    const key = dateKey(i);
+    const done = Object.values(dayData(key).checks).filter(Boolean).length;
+    if (done >= threshold) count++;
+  }
+  return count;
+}
+function formatDate(off) {
+  const d = new Date();
+  d.setDate(d.getDate() + off);
+  const days = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  const months = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  if (off === 0) return { main:'Hoje', sub: d.getDate() + ' ' + months[d.getMonth()] };
+  if (off === -1) return { main:'Ontem', sub: d.getDate() + ' ' + months[d.getMonth()] };
+  return { main: days[d.getDay()], sub: d.getDate() + ' ' + months[d.getMonth()] };
+}
+
+// ── RENDER ──
+function render() {
+  const key = dateKey(offset);
+  const { main, sub } = formatDate(offset);
+  document.getElementById('date-main').textContent = main;
+  document.getElementById('date-sub').textContent = sub;
+  document.getElementById('ssi-display').textContent = appData.ssi || 52;
+
+  const allTasks = PILARES.flatMap(p => p.tasks);
+  const total = allTasks.length;
+  const done  = allTasks.filter(t => isChecked(key, t.id)).length;
+  const pct   = total > 0 ? Math.round(done / total * 100) : 0;
+  const circ  = 188.5;
+
+  document.getElementById('ring-fill').style.strokeDashoffset = circ - (circ * pct / 100);
+  document.getElementById('ring-pct').textContent  = pct + '%';
+  document.getElementById('stat-done').textContent = done;
+  document.getElementById('stat-total').textContent= total;
+
+  const streak   = calcStreak();
+  const weekDays = calcWeekDays();
+  document.getElementById('stat-streak').textContent = streak;
+  document.getElementById('stat-week').textContent   = weekDays;
+  document.getElementById('sb-streak').textContent   = streak;
+  document.getElementById('sb-week').textContent     = weekDays;
+
+  const container = document.getElementById('pilares-container');
+  container.innerHTML = '';
+
+  PILARES.forEach(pilar => {
+    const pilarDone  = pilar.tasks.filter(t => isChecked(key, t.id)).length;
+    const pilarTotal = pilar.tasks.length;
+    const allDone    = pilarDone === pilarTotal;
+    const isCollapsed = collapsedState[pilar.id] || false;
+
+    const div = document.createElement('div');
+    div.className = 'pilar' + (allDone ? ' all-done' : '') + (isCollapsed ? ' collapsed' : '');
+
+    const header = document.createElement('div');
+    header.className = 'pilar-header';
+    header.innerHTML = `
+      <div class="pilar-icon" style="background:${pilar.bg};color:${pilar.color}">${pilar.icon}</div>
+      <div class="pilar-meta">
+        <div class="pilar-name">${pilar.name}</div>
+        <div class="pilar-score">${pilar.current} → ${pilar.target} / ${pilar.max}</div>
+      </div>
+      <span class="pilar-badge ${allDone ? 'full' : ''}">${pilarDone}/${pilarTotal}</span>
+      <span class="chevron">▾</span>
+    `;
+    header.addEventListener('click', () => {
+      collapsedState[pilar.id] = !collapsedState[pilar.id];
+      render();
+    });
+
+    const tasksDiv = document.createElement('div');
+    tasksDiv.className = 'pilar-tasks';
+
+    pilar.tasks.forEach(task => {
+      const checked = isChecked(key, task.id);
+      const item = document.createElement('div');
+      item.className = 'task-item';
+      item.innerHTML = `
+        <div class="check-box ${checked ? 'checked' : ''}"></div>
+        <div class="task-content">
+          <div class="task-text ${checked ? 'done' : ''}">${task.text}</div>
+          <div class="task-chips">
+            <span class="chip ${task.type}">${task.type === 'daily' ? 'diário' : 'semanal'}</span>
+            <span class="chip">~${task.mins} min</span>
+          </div>
+        </div>
+      `;
+      item.addEventListener('click', () => toggle(key, task.id));
+      tasksDiv.appendChild(item);
+    });
+
+    div.appendChild(header);
+    div.appendChild(tasksDiv);
+    container.appendChild(div);
+  });
+}
+
+// ── TOAST ──
+function showToast(msg, type='') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (type ? ' ' + type : '');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+</script>
+</body>
+</html>
