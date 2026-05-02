@@ -28,26 +28,23 @@
   --purple-border: rgba(167,139,250,0.25);
   --coral: #fb7185;
   --coral-dim: rgba(251,113,133,0.1);
+  --coral-border: rgba(251,113,133,0.25);
   --radius: 12px;
   --radius-sm: 8px;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-html { scroll-behavior: smooth; }
 body {
-  background: var(--bg);
-  color: var(--text);
+  background: var(--bg); color: var(--text);
   font-family: 'Syne', sans-serif;
-  min-height: 100vh;
-  padding-bottom: 80px;
+  min-height: 100vh; padding-bottom: 80px;
   -webkit-font-smoothing: antialiased;
 }
 
-/* ── TOP BAR ── */
+/* TOP BAR */
 .top-bar {
   position: sticky; top: 0; z-index: 100;
   background: rgba(14,15,17,0.94);
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
   padding: 10px 16px;
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -58,98 +55,88 @@ body {
 .top-right { display: flex; align-items: center; gap: 8px; }
 .ssi-chip {
   display: flex; align-items: baseline; gap: 3px;
-  background: var(--accent-dim);
-  border: 1px solid var(--accent-border);
-  border-radius: 20px;
-  padding: 5px 12px;
+  background: var(--accent-dim); border: 1px solid var(--accent-border);
+  border-radius: 20px; padding: 5px 12px;
 }
 .ssi-chip .num { font-size: 18px; font-weight: 700; color: var(--accent); font-family: 'DM Mono', monospace; }
 .ssi-chip .denom { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
 .sync-btn {
-  width: 32px; height: 32px;
-  background: var(--surface);
-  border: 1px solid var(--border2);
-  border-radius: var(--radius-sm);
-  color: var(--muted);
-  cursor: pointer;
-  font-size: 14px;
-  display: flex; align-items: center; justify-content: center;
-  transition: color 0.15s, border-color 0.15s;
+  width: 32px; height: 32px; background: var(--surface);
+  border: 1px solid var(--border2); border-radius: var(--radius-sm);
+  color: var(--muted); cursor: pointer; font-size: 14px;
+  display: flex; align-items: center; justify-content: center; transition: color 0.15s;
 }
-.sync-btn:hover { color: var(--text); border-color: var(--border2); }
+.sync-btn:hover { color: var(--text); }
 .sync-btn.syncing { animation: spin 1s linear infinite; color: var(--accent); }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-/* ── SETUP SCREEN ── */
+/* TABS */
+.tabs {
+  display: flex; border-bottom: 1px solid var(--border);
+  background: var(--surface); position: sticky; top: 53px; z-index: 99;
+}
+.tab-btn {
+  flex: 1; padding: 10px 8px; font-size: 12px; font-weight: 600;
+  font-family: 'Syne', sans-serif; background: none; border: none;
+  color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* SETUP */
 .setup-screen {
-  max-width: 480px; margin: 0 auto;
-  padding: 32px 16px;
+  max-width: 480px; margin: 0 auto; padding: 32px 16px;
   display: none; flex-direction: column; gap: 20px;
 }
 .setup-screen.visible { display: flex; }
 .setup-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
 }
 .setup-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
 .setup-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
 .setup-desc a { color: var(--blue); text-decoration: none; }
 .setup-desc a:hover { text-decoration: underline; }
+.setup-desc code { font-family: 'DM Mono', monospace; background: var(--surface2); padding: 2px 6px; border-radius: 4px; color: var(--text); font-size: 12px; }
 .setup-steps { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-.setup-step {
-  display: flex; gap: 12px; align-items: flex-start;
-}
+.setup-step { display: flex; gap: 12px; align-items: flex-start; }
 .step-num {
   width: 22px; height: 22px; border-radius: 50%;
   background: var(--accent-dim); border: 1px solid var(--accent-border);
   color: var(--accent); font-size: 11px; font-weight: 700;
-  display: flex; align-items: center; justify-content: center;
-  flex-shrink: 0; margin-top: 1px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
 }
 .step-text { font-size: 13px; color: var(--muted); line-height: 1.5; }
-.step-text strong { color: var(--text); font-weight: 600; }
+.step-text strong { color: var(--text); }
 .setup-input {
-  width: 100%;
-  background: var(--surface2);
-  border: 1px solid var(--border2);
-  color: var(--text);
-  font-family: 'DM Mono', monospace;
-  font-size: 13px;
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  outline: none;
-  margin-bottom: 10px;
+  width: 100%; background: var(--surface2); border: 1px solid var(--border2);
+  color: var(--text); font-family: 'DM Mono', monospace; font-size: 13px;
+  border-radius: var(--radius-sm); padding: 10px 12px; outline: none; margin-bottom: 10px;
 }
 .setup-input:focus { border-color: var(--accent); }
 .setup-input::placeholder { color: var(--muted); }
 .btn-primary {
-  width: 100%;
-  background: var(--accent);
-  color: #0e0f11;
-  border: none;
-  border-radius: var(--radius-sm);
-  font-family: 'Syne', sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 12px;
-  cursor: pointer;
-  transition: opacity 0.15s;
+  width: 100%; background: var(--accent); color: #0e0f11; border: none;
+  border-radius: var(--radius-sm); font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700; padding: 12px; cursor: pointer; transition: opacity 0.15s;
 }
 .btn-primary:hover { opacity: 0.9; }
 .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
 .setup-error { font-size: 12px; color: var(--coral); margin-top: 6px; display: none; }
+.bookmark-hint {
+  background: var(--accent-dim); border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm); padding: 12px 14px; font-size: 12px;
+  color: var(--accent); line-height: 1.6; display: none; margin-top: 10px;
+}
+.bookmark-hint strong { font-weight: 700; }
 
-/* ── MAIN ── */
+/* MAIN */
 .main { padding: 14px 16px; max-width: 520px; margin: 0 auto; display: none; }
 .main.visible { display: block; }
 
 /* Date nav */
-.date-nav {
-  display: flex; align-items: center; justify-content: space-between;
-  margin-bottom: 14px;
-}
+.date-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .date-btn {
   background: var(--surface); border: 1px solid var(--border);
   color: var(--muted); border-radius: var(--radius-sm);
@@ -163,9 +150,8 @@ body {
 .date-sub-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 2px; }
 .date-sub { font-size: 11px; color: var(--muted); font-family: 'DM Mono', monospace; }
 .reset-link {
-  font-size: 11px; color: var(--muted);
-  background: none; border: none; cursor: pointer;
-  font-family: 'Syne', sans-serif; padding: 0; text-decoration: underline;
+  font-size: 11px; color: var(--muted); background: none; border: none;
+  cursor: pointer; font-family: 'Syne', sans-serif; padding: 0; text-decoration: underline;
 }
 .reset-link:hover { color: var(--coral); }
 
@@ -173,8 +159,7 @@ body {
 .progress-section {
   display: flex; align-items: center; gap: 14px;
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 14px;
-  margin-bottom: 12px;
+  border-radius: var(--radius); padding: 14px; margin-bottom: 12px;
 }
 .ring-wrap { position: relative; width: 72px; height: 72px; flex-shrink: 0; }
 .ring-wrap svg { transform: rotate(-90deg); display: block; }
@@ -196,19 +181,17 @@ body {
 .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
 .stat-box.hi .stat-val { color: var(--accent); }
 
-/* SSI update row */
+/* SSI update */
 .ssi-update-row {
   display: flex; align-items: center; gap: 8px;
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 11px 14px;
-  margin-bottom: 12px;
+  border-radius: var(--radius); padding: 11px 14px; margin-bottom: 12px;
 }
 .ssi-update-row label { font-size: 12px; color: var(--muted); flex: 1; line-height: 1.4; }
 .ssi-input-small {
   background: var(--surface2); border: 1px solid var(--border2);
   color: var(--text); font-family: 'DM Mono', monospace;
-  font-size: 14px; font-weight: 600;
-  width: 58px; text-align: center;
+  font-size: 14px; font-weight: 600; width: 58px; text-align: center;
   border-radius: var(--radius-sm); padding: 6px 8px; outline: none;
 }
 .ssi-input-small:focus { border-color: var(--accent); }
@@ -247,13 +230,11 @@ body {
 .chevron { font-size: 10px; color: var(--muted); transition: transform 0.2s; flex-shrink: 0; }
 .pilar.collapsed .chevron { transform: rotate(-90deg); }
 .pilar.collapsed .pilar-tasks { display: none; }
-
 .pilar-tasks { border-top: 1px solid var(--border); }
 .task-item {
   display: flex; align-items: flex-start; gap: 12px;
   padding: 12px 16px; border-bottom: 1px solid var(--border);
-  cursor: pointer; transition: background 0.1s;
-  -webkit-user-select: none; user-select: none;
+  cursor: pointer; transition: background 0.1s; user-select: none;
 }
 .task-item:last-child { border-bottom: none; }
 .task-item:active { background: var(--surface2); }
@@ -265,23 +246,158 @@ body {
 }
 .check-box.checked { background: var(--accent); border-color: var(--accent); }
 .check-box.checked::after {
-  content: '';
-  width: 9px; height: 5px;
-  border-left: 2px solid #0e0f11;
-  border-bottom: 2px solid #0e0f11;
-  transform: rotate(-45deg) translateY(-1px);
-  display: block;
+  content: ''; width: 9px; height: 5px;
+  border-left: 2px solid #0e0f11; border-bottom: 2px solid #0e0f11;
+  transform: rotate(-45deg) translateY(-1px); display: block;
 }
 .task-content { flex: 1; }
 .task-text { font-size: 13px; line-height: 1.5; color: var(--text); transition: color 0.15s; }
 .task-text.done { color: var(--muted); text-decoration: line-through; }
 .task-chips { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
-.chip {
-  font-size: 10px; font-family: 'DM Mono', monospace;
-  padding: 2px 8px; border-radius: 20px;
-}
+.chip { font-size: 10px; font-family: 'DM Mono', monospace; padding: 2px 8px; border-radius: 20px; }
 .chip.daily { background: var(--blue-dim); color: var(--blue); border: 1px solid var(--blue-border); }
 .chip.weekly { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber-border); }
+
+/* CONTACTS TAB */
+.contacts-screen { padding: 14px 16px; max-width: 520px; margin: 0 auto; display: none; }
+.contacts-screen.visible { display: block; }
+
+.rotation-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px;
+}
+.section-label {
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.section-label span { font-family: 'DM Mono', monospace; color: var(--accent); font-size: 11px; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.rotation-list { display: flex; flex-direction: column; gap: 6px; }
+.rotation-item {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--accent-dim); border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm); padding: 9px 12px;
+}
+.rotation-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+.rotation-label { font-size: 12px; font-family: 'DM Mono', monospace; color: var(--accent); flex: 1; }
+.rotation-type { font-size: 10px; color: var(--accent); opacity: 0.65; }
+
+.add-contact-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px;
+}
+.form-row { display: flex; gap: 8px; margin-bottom: 8px; }
+.form-input {
+  flex: 1; background: var(--surface2); border: 1px solid var(--border2);
+  color: var(--text); font-family: 'Syne', sans-serif; font-size: 13px;
+  border-radius: var(--radius-sm); padding: 9px 12px; outline: none;
+}
+.form-input:focus { border-color: var(--accent); }
+.form-input::placeholder { color: var(--muted); font-size: 12px; }
+.form-select {
+  background: var(--surface2); border: 1px solid var(--border2);
+  color: var(--text); font-family: 'Syne', sans-serif; font-size: 12px;
+  border-radius: var(--radius-sm); padding: 9px 10px; outline: none; cursor: pointer;
+}
+.form-select:focus { border-color: var(--accent); }
+.form-select option { background: var(--surface2); }
+.btn-add {
+  width: 100%; background: var(--surface2); border: 1px solid var(--border2);
+  color: var(--text); font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 600;
+  border-radius: var(--radius-sm); padding: 10px; cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.btn-add:hover { border-color: var(--accent-border); background: var(--accent-dim); color: var(--accent); }
+
+.contacts-list-header {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+}
+.filter-row { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.filter-btn {
+  font-size: 11px; font-family: 'DM Mono', monospace; padding: 4px 10px;
+  border-radius: 20px; border: 1px solid var(--border2); background: var(--surface2);
+  color: var(--muted); cursor: pointer; transition: all 0.15s;
+}
+.filter-btn.active { background: var(--accent-dim); border-color: var(--accent-border); color: var(--accent); }
+
+.contact-item {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 11px 14px; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 10px;
+}
+.contact-avatar {
+  width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; font-family: 'DM Mono', monospace;
+}
+.contact-info { flex: 1; min-width: 0; }
+.contact-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.contact-meta { display: flex; gap: 6px; margin-top: 4px; flex-wrap: wrap; align-items: center; }
+.contact-tag {
+  font-size: 10px; font-family: 'DM Mono', monospace; padding: 2px 8px; border-radius: 20px;
+}
+.tag-recruiter { background: var(--purple-dim); color: var(--purple); border: 1px solid var(--purple-border); }
+.tag-engineer { background: var(--blue-dim); color: var(--blue); border: 1px solid var(--blue-border); }
+.tag-manager { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber-border); }
+.tag-pending { background: var(--surface2); color: var(--muted); border: 1px solid var(--border2); }
+.tag-accepted { background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent-border); }
+.tag-replied { background: var(--purple-dim); color: var(--purple); border: 1px solid var(--purple-border); }
+.contact-date { font-size: 10px; color: var(--muted); font-family: 'DM Mono', monospace; }
+.contact-actions { display: flex; gap: 4px; flex-shrink: 0; }
+.status-btn {
+  font-size: 10px; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--border2);
+  background: var(--surface2); color: var(--muted); cursor: pointer;
+  transition: all 0.15s; font-family: 'Syne', sans-serif; white-space: nowrap;
+}
+.status-btn:hover { border-color: var(--accent-border); color: var(--accent); }
+.delete-btn {
+  font-size: 10px; padding: 3px 8px; border-radius: 6px; border: none;
+  background: none; color: var(--muted); cursor: pointer; font-family: 'Syne', sans-serif;
+  transition: color 0.15s;
+}
+.delete-btn:hover { color: var(--coral); }
+.empty-state { text-align: center; padding: 32px 16px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+/* TITLES TAB */
+.titles-screen { padding: 14px 16px; max-width: 520px; margin: 0 auto; display: none; }
+.titles-screen.visible { display: block; }
+.usage-bar-wrap {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px; margin-bottom: 14px;
+}
+.usage-bar-label { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 6px; }
+.usage-bar-track { height: 6px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
+.usage-bar-fill { height: 100%; background: var(--accent); border-radius: 4px; transition: width 0.4s; }
+.titles-section-label {
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; margin-top: 14px;
+}
+.titles-grid { display: flex; flex-direction: column; gap: 6px; margin-bottom: 4px; }
+.title-row {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 10px 14px; cursor: pointer;
+  transition: border-color 0.15s;
+}
+.title-row:hover { border-color: var(--border2); }
+.title-row.used { border-color: var(--accent-border); }
+.title-check {
+  width: 16px; height: 16px; border-radius: 4px; border: 1.5px solid var(--border2);
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.title-row.used .title-check { background: var(--accent); border-color: var(--accent); }
+.title-row.used .title-check::after {
+  content: ''; width: 8px; height: 4px;
+  border-left: 2px solid #0e0f11; border-bottom: 2px solid #0e0f11;
+  transform: rotate(-45deg) translateY(-1px); display: block;
+}
+.title-label { flex: 1; font-size: 13px; font-family: 'DM Mono', monospace; color: var(--text); }
+.title-row.used .title-label { color: var(--accent); }
+.title-type-badge { font-size: 10px; padding: 2px 8px; border-radius: 20px; font-family: 'DM Mono', monospace; }
+.badge-recruiter { background: var(--purple-dim); color: var(--purple); border: 1px solid var(--purple-border); }
+.badge-engineer { background: var(--blue-dim); color: var(--blue); border: 1px solid var(--blue-border); }
+.badge-manager { background: var(--amber-dim); color: var(--amber); border: 1px solid var(--amber-border); }
 
 /* Toast */
 .toast {
@@ -293,16 +409,14 @@ body {
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 .toast.ok { border-color: var(--accent-border); color: var(--accent); }
-.toast.err { border-color: rgba(251,113,133,0.3); color: var(--coral); }
+.toast.err { border-color: var(--coral-border); color: var(--coral); }
 
 /* Bottom bar */
 .bottom-bar {
   position: fixed; bottom: 0; left: 0; right: 0;
-  background: rgba(14,15,17,0.95);
-  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  background: rgba(14,15,17,0.95); backdrop-filter: blur(16px);
   border-top: 1px solid var(--border);
-  padding: 10px 16px;
-  display: flex; justify-content: center; gap: 8px;
+  padding: 10px 16px; display: flex; justify-content: center; gap: 8px;
 }
 .streak-pill {
   display: flex; align-items: center; gap: 6px;
@@ -311,20 +425,19 @@ body {
   font-size: 12px; font-family: 'DM Mono', monospace; color: var(--muted);
 }
 .streak-pill .s-val { font-weight: 600; color: var(--text); }
-.streak-pill.hot { border-color: var(--amber-border); }
 .streak-pill.hot .s-val { color: var(--amber); }
+.streak-pill.hot { border-color: var(--amber-border); }
 </style>
 </head>
 <body>
 
-<!-- TOP BAR -->
 <div class="top-bar">
   <div class="top-left">
     <span class="app-title">SSI Tracker</span>
-    <span class="app-sub">linkedin social selling index</span>
+    <span class="app-sub" id="app-sub">linkedin social selling index</span>
   </div>
   <div class="top-right">
-    <button class="sync-btn" id="sync-btn" onclick="manualSync()" title="Sincronizar agora">↻</button>
+    <button class="sync-btn" id="sync-btn" onclick="manualSync()" title="Sincronizar">↻</button>
     <div class="ssi-chip">
       <span class="num" id="ssi-display">--</span>
       <span class="denom">/ 100</span>
@@ -332,43 +445,51 @@ body {
   </div>
 </div>
 
-<!-- SETUP SCREEN -->
+<!-- SETUP -->
 <div class="setup-screen" id="setup-screen">
   <div class="setup-card">
-    <div class="setup-title">Configurar sincronização</div>
+    <div class="setup-title">Configurar token</div>
     <div class="setup-desc">
-      Seus dados ficam num <strong>GitHub Gist privado</strong> — acessível de qualquer dispositivo, zero custo.
+      Seus dados ficam em um <strong>GitHub Gist privado</strong>. O token fica salvo na URL como hash
+      (<code>#ghp_...</code>), nunca vai ao servidor. Bookmark a URL depois e não precisa configurar de novo.
     </div>
     <div class="setup-steps">
       <div class="setup-step">
         <div class="step-num">1</div>
         <div class="step-text">
-          Acesse <a href="https://github.com/settings/tokens/new?scopes=gist&description=SSI+Tracker" target="_blank">github.com/settings/tokens</a> e clique em <strong>Generate new token (classic)</strong>
+          Acesse <a href="https://github.com/settings/tokens/new?scopes=gist&description=SSI+Tracker" target="_blank">github.com/settings/tokens</a>,
+          clique em <strong>Generate new token (classic)</strong>
         </div>
       </div>
       <div class="setup-step">
         <div class="step-num">2</div>
-        <div class="step-text">
-          Em <strong>Select scopes</strong>, marque apenas <strong>gist</strong>. Clique em <strong>Generate token</strong>.
-        </div>
+        <div class="step-text">Marque apenas o escopo <strong>gist</strong> e clique em <strong>Generate token</strong></div>
       </div>
       <div class="setup-step">
         <div class="step-num">3</div>
-        <div class="step-text">
-          Copie o token gerado (começa com <code>ghp_</code>) e cole abaixo.
-        </div>
+        <div class="step-text">Cole o token abaixo e clique em Conectar</div>
+      </div>
+      <div class="setup-step">
+        <div class="step-num">4</div>
+        <div class="step-text"><strong>Bookmark a URL gerada</strong> — ela contém o token no hash e funciona em qualquer dispositivo</div>
       </div>
     </div>
     <input class="setup-input" id="token-input" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" spellcheck="false">
-    <div class="setup-error" id="setup-error">Token inválido ou sem permissão de gist.</div>
+    <div class="setup-error" id="setup-error"></div>
     <button class="btn-primary" id="setup-btn" onclick="setupGist()">Conectar e criar Gist</button>
+    <div class="bookmark-hint" id="bookmark-hint"></div>
   </div>
 </div>
 
-<!-- MAIN -->
-<div class="main" id="main-screen">
+<!-- TABS -->
+<div class="tabs" id="tabs-bar" style="display:none">
+  <button class="tab-btn active" onclick="switchTab('tasks')">Tarefas</button>
+  <button class="tab-btn" onclick="switchTab('contacts')">Contatos</button>
+  <button class="tab-btn" onclick="switchTab('titles')">Buscas</button>
+</div>
 
-  <!-- Date nav -->
+<!-- TASKS TAB -->
+<div class="main" id="main-screen">
   <div class="date-nav">
     <button class="date-btn" onclick="shiftDay(-1)">←</button>
     <div class="date-center">
@@ -380,8 +501,6 @@ body {
     </div>
     <button class="date-btn" onclick="shiftDay(1)">→</button>
   </div>
-
-  <!-- Progress ring -->
   <div class="progress-section">
     <div class="ring-wrap">
       <svg width="72" height="72" viewBox="0 0 72 72">
@@ -394,117 +513,184 @@ body {
       </div>
     </div>
     <div class="progress-stats">
-      <div class="stat-box hi">
-        <div class="stat-val" id="stat-done">0</div>
-        <div class="stat-lbl">feitas</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-val" id="stat-total">0</div>
-        <div class="stat-lbl">total</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-val" id="stat-streak">0</div>
-        <div class="stat-lbl">sequência</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-val" id="stat-week">0</div>
-        <div class="stat-lbl">esta semana</div>
-      </div>
+      <div class="stat-box hi"><div class="stat-val" id="stat-done">0</div><div class="stat-lbl">feitas</div></div>
+      <div class="stat-box"><div class="stat-val" id="stat-total">0</div><div class="stat-lbl">total</div></div>
+      <div class="stat-box"><div class="stat-val" id="stat-streak">0</div><div class="stat-lbl">sequência</div></div>
+      <div class="stat-box"><div class="stat-val" id="stat-week">0</div><div class="stat-lbl">semana</div></div>
     </div>
   </div>
-
-  <!-- SSI update -->
   <div class="ssi-update-row">
-    <label>Atualizar SSI<br><span style="font-size:10px">linkedin.com/sales/ssi (checar 1x/semana)</span></label>
+    <label>Atualizar SSI<br><span style="font-size:10px">linkedin.com/sales/ssi — checar 1x/semana</span></label>
     <input class="ssi-input-small" type="number" id="ssi-input" min="0" max="100" placeholder="52">
     <button class="btn-save" onclick="saveSSI()">salvar</button>
   </div>
-
-  <!-- Pilares -->
   <div id="pilares-container"></div>
 </div>
 
-<!-- Toast -->
+<!-- CONTACTS TAB -->
+<div class="contacts-screen" id="contacts-screen">
+  <div class="rotation-card">
+    <div class="section-label">Busca sugerida hoje <span id="rotation-day-label"></span></div>
+    <div class="rotation-list" id="rotation-list"></div>
+  </div>
+  <div class="add-contact-card">
+    <div class="section-label">Registrar conexão adicionada</div>
+    <div class="form-row">
+      <input class="form-input" id="c-name" placeholder="Nome da pessoa">
+      <select class="form-select" id="c-type">
+        <option value="recruiter">Recruiter</option>
+        <option value="engineer">Engineer</option>
+        <option value="manager">Manager</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <select class="form-select" id="c-searched" style="flex:1">
+        <option value="">Busca usada (opcional)</option>
+      </select>
+    </div>
+    <button class="btn-add" onclick="addContact()">+ Registrar</button>
+  </div>
+  <div class="contacts-list-header">
+    <span class="section-label" style="margin-bottom:0">Histórico</span>
+    <span style="font-size:11px;font-family:'DM Mono',monospace;color:var(--accent)" id="contacts-count">0</span>
+  </div>
+  <div class="filter-row">
+    <button class="filter-btn active" data-filter="all" onclick="setFilter(this,'all')">todos</button>
+    <button class="filter-btn" data-filter="recruiter" onclick="setFilter(this,'recruiter')">recruiter</button>
+    <button class="filter-btn" data-filter="engineer" onclick="setFilter(this,'engineer')">engineer</button>
+    <button class="filter-btn" data-filter="manager" onclick="setFilter(this,'manager')">manager</button>
+    <button class="filter-btn" data-filter="pending" onclick="setFilter(this,'pending')">pendente</button>
+    <button class="filter-btn" data-filter="accepted" onclick="setFilter(this,'accepted')">aceito</button>
+  </div>
+  <div id="contacts-list"></div>
+</div>
+
+<!-- TITLES TAB -->
+<div class="titles-screen" id="titles-screen">
+  <div class="usage-bar-wrap">
+    <div class="usage-bar-label">
+      <span>Cobertura semanal</span>
+      <span id="titles-used-count">0 / 11</span>
+    </div>
+    <div class="usage-bar-track"><div class="usage-bar-fill" id="titles-bar" style="width:0%"></div></div>
+  </div>
+  <div class="titles-section-label">Recruiters</div>
+  <div class="titles-grid" id="grid-recruiter"></div>
+  <div class="titles-section-label">Engineers</div>
+  <div class="titles-grid" id="grid-engineer"></div>
+  <div class="titles-section-label">Hiring Managers</div>
+  <div class="titles-grid" id="grid-manager"></div>
+</div>
+
 <div class="toast" id="toast"></div>
 
-<!-- Bottom bar -->
 <div class="bottom-bar" id="bottom-bar" style="display:none">
   <div class="streak-pill hot">
-    <span>🔥</span>
-    <span class="s-val" id="sb-streak">0</span>
-    <span>dias seguidos</span>
+    <span>🔥</span><span class="s-val" id="sb-streak">0</span><span>dias</span>
   </div>
   <div class="streak-pill">
-    <span>📅</span>
-    <span class="s-val" id="sb-week">0</span>
-    <span>/ 7 semana</span>
+    <span>🤝</span><span class="s-val" id="sb-contacts">0</span><span>conexões</span>
   </div>
 </div>
 
 <script>
-// ── PILARES CONFIG ──
 const PILARES = [
   {
-    id: 'find', name: 'Find the right people',
-    icon: '🔍', color: 'var(--blue)', bg: 'var(--blue-dim)',
-    current: 9, target: 18, max: 25,
-    tasks: [
-      { id:'f1', text:'10 conexões novas — Java/Backend eng ou Tech Recruiter (Talent Acquisition Specialist) em empresas US 200+ funcionários', type:'daily', mins:10 },
-      { id:'f2', text:'Salvar 1 busca nova no LinkedIn ("Java Engineer" + United States + 2nd connections)', type:'daily', mins:3 },
-      { id:'f3', text:'Revisar buscas salvas da semana e ajustar filtros', type:'weekly', mins:5 },
+    id:'find', name:'Find the right people', icon:'🔍', color:'var(--blue)', bg:'var(--blue-dim)',
+    current:9, target:18, max:25,
+    tasks:[
+      {id:'f1', text:'10 conexões novas — Java/Backend eng ou Tech Recruiter em empresas US 200+ funcionários', type:'daily', mins:10},
+      {id:'f2', text:'Salvar 1 busca nova no LinkedIn ("Java Engineer" + United States + 2nd connections)', type:'daily', mins:3},
+      {id:'f3', text:'Revisar buscas salvas da semana e ajustar filtros', type:'weekly', mins:5},
     ]
   },
   {
-    id: 'engage', name: 'Engage with insights',
-    icon: '💬', color: 'var(--accent)', bg: 'var(--accent-dim)',
-    current: 11, target: 20, max: 25,
-    tasks: [
-      { id:'e1', text:'5-7 comentários substantivos em posts técnicos de engenheiros US/UK (primeiros 60 min do post)', type:'daily', mins:20 },
-      { id:'e2', text:'1 post próprio com conteúdo técnico real (meta: 3-4x por semana)', type:'daily', mins:15 },
-      { id:'e3', text:'1 artigo longo nativo do LinkedIn (1x por mês)', type:'weekly', mins:60 },
+    id:'engage', name:'Engage with insights', icon:'💬', color:'var(--accent)', bg:'var(--accent-dim)',
+    current:11, target:20, max:25,
+    tasks:[
+      {id:'e1', text:'5-7 comentários substantivos em posts técnicos de engenheiros US/UK (primeiros 60 min)', type:'daily', mins:20},
+      {id:'e2', text:'1 post próprio com conteúdo técnico real (meta: 3-4x por semana)', type:'daily', mins:15},
+      {id:'e3', text:'1 artigo longo nativo do LinkedIn (1x por mês)', type:'weekly', mins:60},
     ]
   },
   {
-    id: 'relate', name: 'Build relationships',
-    icon: '🤝', color: 'var(--amber)', bg: 'var(--amber-dim)',
-    current: 15, target: 21, max: 25,
-    tasks: [
-      { id:'r1', text:'Responder aceites de conexão recentes com mensagem curta (dentro de 48h)', type:'daily', mins:5 },
-      { id:'r2', text:'Comentar nos posts de 1-2 conexões novas dos últimos dias', type:'daily', mins:5 },
-      { id:'r3', text:'Pedir 2 endorsements para ex-colegas (Avangrid, Yubico, Estée Lauder)', type:'weekly', mins:5 },
+    id:'relate', name:'Build relationships', icon:'🤝', color:'var(--amber)', bg:'var(--amber-dim)',
+    current:15, target:21, max:25,
+    tasks:[
+      {id:'r1', text:'Responder aceites de conexão recentes com mensagem curta (dentro de 48h)', type:'daily', mins:5},
+      {id:'r2', text:'Comentar nos posts de 1-2 conexões novas dos últimos dias', type:'daily', mins:5},
+      {id:'r3', text:'Pedir 2 endorsements para ex-colegas (Avangrid, Yubico, Estée Lauder)', type:'weekly', mins:5},
     ]
   },
   {
-    id: 'brand', name: 'Professional brand',
-    icon: '⭐', color: 'var(--purple)', bg: 'var(--purple-dim)',
-    current: 16.8, target: 23, max: 25,
-    tasks: [
-      { id:'b1', text:'Checar notificações e responder interações no perfil (visualizações, comentários, reações)', type:'daily', mins:5 },
-      { id:'b2', text:'Verificar que headline e featured estão atualizados', type:'weekly', mins:5 },
+    id:'brand', name:'Professional brand', icon:'⭐', color:'var(--purple)', bg:'var(--purple-dim)',
+    current:16.8, target:23, max:25,
+    tasks:[
+      {id:'b1', text:'Checar notificações e responder interações no perfil', type:'daily', mins:5},
+      {id:'b2', text:'Verificar que headline e featured estão atualizados', type:'weekly', mins:5},
     ]
   }
 ];
 
-// ── STATE ──
-let offset = 0;
-let gistId = null;
+const SEARCH_TITLES = [
+  {id:'t1', label:'Technical Recruiter', type:'recruiter'},
+  {id:'t2', label:'Engineering Recruiter', type:'recruiter'},
+  {id:'t3', label:'Software Engineer Recruiter', type:'recruiter'},
+  {id:'t4', label:'Tech Recruiter', type:'recruiter'},
+  {id:'t5', label:'Talent Acquisition Specialist', type:'recruiter'},
+  {id:'t6', label:'Talent Acquisition Partner', type:'recruiter'},
+  {id:'t7', label:'Senior Recruiter Engineering', type:'recruiter'},
+  {id:'t8', label:'Staff Software Engineer', type:'engineer'},
+  {id:'t9', label:'Principal Engineer', type:'engineer'},
+  {id:'t10', label:'Engineering Manager', type:'manager'},
+  {id:'t11', label:'VP of Engineering', type:'manager'},
+];
+
+const ROTATION = {
+  0:['t1','t8','t10'], 1:['t2','t9','t10'], 2:['t3','t11','t8'],
+  3:['t4','t9','t11'], 4:['t5','t8','t10'], 5:['t6','t9','t11'], 6:['t7','t8','t10'],
+};
+
+const AVATAR_COLORS = [
+  {bg:'rgba(96,165,250,0.15)',color:'#60a5fa'},
+  {bg:'rgba(74,222,128,0.15)',color:'#4ade80'},
+  {bg:'rgba(251,191,36,0.15)',color:'#fbbf24'},
+  {bg:'rgba(167,139,250,0.15)',color:'#a78bfa'},
+  {bg:'rgba(251,113,133,0.15)',color:'#fb7185'},
+];
+
+// STATE — zero localStorage
 let ghToken = null;
-let appData = {};   // { days: { "2025-01-01": { checks:{} } }, ssi: 52 }
+let gistId = null;
+let appData = { days:{}, ssi:52, contacts:[], titlesUsed:{} };
 let saveTimer = null;
 let collapsedState = {};
+let contactFilter = 'all';
 
-// ── STORAGE (token + gist id only) ──
-function lsGet(k) { try { return localStorage.getItem(k); } catch(e) { return null; } }
-function lsSet(k, v) { try { localStorage.setItem(k, v); } catch(e) {} }
+// Read token from URL hash: sammyjdev.github.io/ssi-tracker/#ghp_xxx|gist_id
+function parseHash() {
+  const h = window.location.hash.slice(1);
+  if (!h) return {token:null, gist:null};
+  const parts = h.split('|');
+  return { token: parts[0] || null, gist: parts[1] || null };
+}
+function writeHash(token, gist) {
+  const newHash = '#' + token + (gist ? '|'+gist : '');
+  history.replaceState(null, '', newHash);
+}
 
-// ── INIT ──
 window.addEventListener('DOMContentLoaded', async () => {
-  ghToken = lsGet('gh_token');
-  gistId  = lsGet('gh_gist_id');
-  if (ghToken && gistId) {
-    showMain();
+  const {token, gist} = parseHash();
+  if (token && gist) {
+    ghToken = token; gistId = gist;
+    showApp();
     await loadFromGist();
-    render();
+    render(); renderContacts(); renderTitles();
+  } else if (token && !gist) {
+    // Has token but no gist yet — auto-create
+    ghToken = token;
+    document.getElementById('token-input').value = token;
+    await setupGist(true);
   } else {
     showSetup();
   }
@@ -512,116 +698,110 @@ window.addEventListener('DOMContentLoaded', async () => {
 
 function showSetup() {
   document.getElementById('setup-screen').classList.add('visible');
-  document.getElementById('main-screen').classList.remove('visible');
+  document.getElementById('tabs-bar').style.display = 'none';
   document.getElementById('bottom-bar').style.display = 'none';
 }
-function showMain() {
+
+function showApp() {
   document.getElementById('setup-screen').classList.remove('visible');
-  document.getElementById('main-screen').classList.add('visible');
+  document.getElementById('tabs-bar').style.display = 'flex';
   document.getElementById('bottom-bar').style.display = 'flex';
+  switchTab('tasks');
 }
 
-// ── SETUP ──
-async function setupGist() {
-  const token = document.getElementById('token-input').value.trim();
+function switchTab(tab) {
+  const tabs = ['tasks','contacts','titles'];
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', tabs[i]===tab));
+  document.getElementById('main-screen').classList.toggle('visible', tab==='tasks');
+  document.getElementById('contacts-screen').classList.toggle('visible', tab==='contacts');
+  document.getElementById('titles-screen').classList.toggle('visible', tab==='titles');
+  if (tab==='contacts') renderContacts();
+  if (tab==='titles') renderTitles();
+}
+
+async function setupGist(silent) {
+  const token = ghToken || document.getElementById('token-input').value.trim();
   if (!token.startsWith('ghp_') && !token.startsWith('github_pat_')) {
-    showError('Token deve começar com ghp_ ou github_pat_');
+    showSetupError('Token deve começar com ghp_ ou github_pat_');
     return;
   }
+  ghToken = token;
   const btn = document.getElementById('setup-btn');
-  btn.disabled = true;
-  btn.textContent = 'Criando gist...';
+  if (!silent) { btn.disabled = true; btn.textContent = 'Criando gist...'; }
   document.getElementById('setup-error').style.display = 'none';
-
   try {
     const res = await fetch('https://api.github.com/gists', {
-      method: 'POST',
-      headers: {
-        'Authorization': 'token ' + token,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        description: 'SSI Tracker Data — Sammy',
-        public: false,
-        files: {
-          'ssi-tracker-data.json': {
-            content: JSON.stringify({ days: {}, ssi: 52 })
-          }
-        }
+      method:'POST',
+      headers:{'Authorization':'token '+token,'Content-Type':'application/json'},
+      body:JSON.stringify({
+        description:'SSI Tracker Data — Sammy', public:false,
+        files:{'ssi-tracker-data.json':{content:JSON.stringify(appData)}}
       })
     });
-    if (!res.ok) throw new Error('Falha ao criar gist: ' + res.status);
+    if (!res.ok) throw new Error('Status '+res.status);
     const data = await res.json();
-    ghToken = token;
-    gistId  = data.id;
-    lsSet('gh_token', ghToken);
-    lsSet('gh_gist_id', gistId);
-    appData = { days: {}, ssi: 52 };
-    showMain();
-    render();
-    showToast('Gist criado! Dados sincronizados.', 'ok');
+    gistId = data.id;
+    writeHash(ghToken, gistId);
+    showApp();
+    render(); renderContacts(); renderTitles();
+    // Show bookmark hint
+    const hint = document.getElementById('bookmark-hint');
+    if (hint) {
+      hint.style.display = 'block';
+      hint.innerHTML = '<strong>Bookmark esta URL agora.</strong> Ela contém seu token no hash e funciona em qualquer dispositivo.';
+    }
+    showToast('Conectado! Salva o bookmark da URL.', 'ok');
   } catch(e) {
-    showError(e.message || 'Erro ao criar gist. Verifique o token.');
-    btn.disabled = false;
-    btn.textContent = 'Conectar e criar Gist';
+    showSetupError(e.message || 'Erro ao criar gist.');
+    if (!silent && btn) { btn.disabled = false; btn.textContent = 'Conectar e criar Gist'; }
   }
 }
-function showError(msg) {
+
+function showSetupError(msg) {
   const el = document.getElementById('setup-error');
-  el.textContent = msg;
-  el.style.display = 'block';
-  document.getElementById('setup-btn').disabled = false;
-  document.getElementById('setup-btn').textContent = 'Conectar e criar Gist';
+  el.textContent = msg; el.style.display = 'block';
+  const btn = document.getElementById('setup-btn');
+  if (btn) { btn.disabled = false; btn.textContent = 'Conectar e criar Gist'; }
 }
 
-// ── GIST SYNC ──
+// GIST
 async function loadFromGist() {
   try {
-    const res = await fetch('https://api.github.com/gists/' + gistId, {
-      headers: { 'Authorization': 'token ' + ghToken }
+    const res = await fetch('https://api.github.com/gists/'+gistId, {
+      headers:{'Authorization':'token '+ghToken}
     });
     if (!res.ok) return;
     const gist = await res.json();
     const raw = gist.files['ssi-tracker-data.json']?.content;
-    if (raw) appData = JSON.parse(raw);
+    if (raw) {
+      const p = JSON.parse(raw);
+      appData = { days:p.days||{}, ssi:p.ssi||52, contacts:p.contacts||[], titlesUsed:p.titlesUsed||{} };
+    }
   } catch(e) {}
 }
 
 async function saveToGist() {
   if (!ghToken || !gistId) return;
-  const syncBtn = document.getElementById('sync-btn');
-  syncBtn.classList.add('syncing');
+  const btn = document.getElementById('sync-btn');
+  btn.classList.add('syncing');
   try {
-    const res = await fetch('https://api.github.com/gists/' + gistId, {
-      method: 'PATCH',
-      headers: {
-        'Authorization': 'token ' + ghToken,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        files: {
-          'ssi-tracker-data.json': {
-            content: JSON.stringify(appData)
-          }
-        }
-      })
+    const res = await fetch('https://api.github.com/gists/'+gistId, {
+      method:'PATCH',
+      headers:{'Authorization':'token '+ghToken,'Content-Type':'application/json'},
+      body:JSON.stringify({files:{'ssi-tracker-data.json':{content:JSON.stringify(appData)}}})
     });
     if (res.ok) showToast('Salvo ✓', 'ok');
     else showToast('Erro ao salvar', 'err');
-  } catch(e) {
-    showToast('Sem conexão', 'err');
-  } finally {
-    syncBtn.classList.remove('syncing');
-  }
+  } catch(e) { showToast('Sem conexão', 'err'); }
+  finally { btn.classList.remove('syncing'); }
 }
 
 async function manualSync() {
-  const syncBtn = document.getElementById('sync-btn');
-  syncBtn.classList.add('syncing');
+  document.getElementById('sync-btn').classList.add('syncing');
   await loadFromGist();
-  syncBtn.classList.remove('syncing');
-  render();
-  showToast('Dados atualizados', 'ok');
+  document.getElementById('sync-btn').classList.remove('syncing');
+  render(); renderContacts(); renderTitles();
+  showToast('Atualizado', 'ok');
 }
 
 function scheduleSave() {
@@ -629,170 +809,267 @@ function scheduleSave() {
   saveTimer = setTimeout(saveToGist, 1500);
 }
 
-// ── DATA ACCESS ──
+// DATA HELPERS
+let dayOffset = 0;
 function dateKey(off) {
-  const d = new Date();
-  d.setDate(d.getDate() + off);
+  const d = new Date(); d.setDate(d.getDate()+off);
   return d.toISOString().slice(0,10);
 }
 function dayData(key) {
-  if (!appData.days) appData.days = {};
-  if (!appData.days[key]) appData.days[key] = { checks: {} };
+  if (!appData.days[key]) appData.days[key] = {checks:{}};
   return appData.days[key];
 }
 function isChecked(key, tid) { return !!(dayData(key).checks[tid]); }
-
-function toggle(key, tid) {
-  dayData(key).checks[tid] = !isChecked(key, tid);
-  render();
-  scheduleSave();
-}
-function resetDay() {
-  const key = dateKey(offset);
-  appData.days[key] = { checks: {} };
-  render();
-  scheduleSave();
-}
-function shiftDay(d) {
-  offset += d;
-  if (offset > 0) offset = 0;
-  render();
-}
+function toggle(key, tid) { dayData(key).checks[tid] = !isChecked(key,tid); render(); scheduleSave(); }
+function resetDay() { appData.days[dateKey(dayOffset)] = {checks:{}}; render(); scheduleSave(); }
+function shiftDay(d) { dayOffset += d; if (dayOffset>0) dayOffset=0; render(); }
 function saveSSI() {
-  const val = parseInt(document.getElementById('ssi-input').value);
-  if (isNaN(val) || val < 0 || val > 100) return;
-  appData.ssi = val;
-  document.getElementById('ssi-display').textContent = val;
+  const v = parseInt(document.getElementById('ssi-input').value);
+  if (isNaN(v)||v<0||v>100) return;
+  appData.ssi = v;
+  document.getElementById('ssi-display').textContent = v;
   document.getElementById('ssi-input').value = '';
-  scheduleSave();
-  showToast('SSI atualizado: ' + val, 'ok');
+  scheduleSave(); showToast('SSI: '+v, 'ok');
 }
 
-// ── STATS ──
 function calcStreak() {
-  const allTasks = PILARES.flatMap(p => p.tasks);
-  const threshold = Math.ceil(allTasks.length * 0.5);
-  let streak = 0;
-  for (let i = 0; i >= -90; i--) {
-    const key = dateKey(i);
-    const checks = dayData(key).checks;
-    const done = Object.values(checks).filter(Boolean).length;
-    if (done >= threshold) streak++;
-    else if (i < 0) break;
+  const all = PILARES.flatMap(p=>p.tasks);
+  const threshold = Math.ceil(all.length*0.5);
+  let s = 0;
+  for (let i=0;i>=-90;i--) {
+    const done = Object.values(dayData(dateKey(i)).checks).filter(Boolean).length;
+    if (done>=threshold) s++; else if (i<0) break;
   }
-  return streak;
+  return s;
 }
-function calcWeekDays() {
-  const allTasks = PILARES.flatMap(p => p.tasks);
-  const threshold = Math.ceil(allTasks.length * 0.5);
-  const now = new Date();
-  const dow = now.getDay();
-  let count = 0;
-  for (let i = -dow; i <= 0; i++) {
-    const key = dateKey(i);
-    const done = Object.values(dayData(key).checks).filter(Boolean).length;
-    if (done >= threshold) count++;
+function calcWeek() {
+  const all = PILARES.flatMap(p=>p.tasks);
+  const threshold = Math.ceil(all.length*0.5);
+  const dow = new Date().getDay();
+  let c = 0;
+  for (let i=-dow;i<=0;i++) {
+    if (Object.values(dayData(dateKey(i)).checks).filter(Boolean).length>=threshold) c++;
   }
-  return count;
+  return c;
 }
 function formatDate(off) {
-  const d = new Date();
-  d.setDate(d.getDate() + off);
+  const d = new Date(); d.setDate(d.getDate()+off);
   const days = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
   const months = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-  if (off === 0) return { main:'Hoje', sub: d.getDate() + ' ' + months[d.getMonth()] };
-  if (off === -1) return { main:'Ontem', sub: d.getDate() + ' ' + months[d.getMonth()] };
-  return { main: days[d.getDay()], sub: d.getDate() + ' ' + months[d.getMonth()] };
+  if (off===0) return {main:'Hoje', sub:d.getDate()+' '+months[d.getMonth()]};
+  if (off===-1) return {main:'Ontem', sub:d.getDate()+' '+months[d.getMonth()]};
+  return {main:days[d.getDay()], sub:d.getDate()+' '+months[d.getMonth()]};
 }
 
-// ── RENDER ──
+// RENDER TASKS
 function render() {
-  const key = dateKey(offset);
-  const { main, sub } = formatDate(offset);
+  const key = dateKey(dayOffset);
+  const {main,sub} = formatDate(dayOffset);
   document.getElementById('date-main').textContent = main;
   document.getElementById('date-sub').textContent = sub;
-  document.getElementById('ssi-display').textContent = appData.ssi || 52;
+  document.getElementById('ssi-display').textContent = appData.ssi||52;
 
-  const allTasks = PILARES.flatMap(p => p.tasks);
-  const total = allTasks.length;
-  const done  = allTasks.filter(t => isChecked(key, t.id)).length;
-  const pct   = total > 0 ? Math.round(done / total * 100) : 0;
-  const circ  = 188.5;
-
-  document.getElementById('ring-fill').style.strokeDashoffset = circ - (circ * pct / 100);
-  document.getElementById('ring-pct').textContent  = pct + '%';
+  const all = PILARES.flatMap(p=>p.tasks);
+  const done = all.filter(t=>isChecked(key,t.id)).length;
+  const pct = Math.round(done/all.length*100);
+  const circ = 188.5;
+  document.getElementById('ring-fill').style.strokeDashoffset = circ-(circ*pct/100);
+  document.getElementById('ring-pct').textContent = pct+'%';
   document.getElementById('stat-done').textContent = done;
-  document.getElementById('stat-total').textContent= total;
-
-  const streak   = calcStreak();
-  const weekDays = calcWeekDays();
+  document.getElementById('stat-total').textContent = all.length;
+  const streak = calcStreak(); const week = calcWeek();
   document.getElementById('stat-streak').textContent = streak;
-  document.getElementById('stat-week').textContent   = weekDays;
-  document.getElementById('sb-streak').textContent   = streak;
-  document.getElementById('sb-week').textContent     = weekDays;
+  document.getElementById('stat-week').textContent = week;
+  document.getElementById('sb-streak').textContent = streak;
+  document.getElementById('sb-contacts').textContent = (appData.contacts||[]).length;
 
   const container = document.getElementById('pilares-container');
   container.innerHTML = '';
-
-  PILARES.forEach(pilar => {
-    const pilarDone  = pilar.tasks.filter(t => isChecked(key, t.id)).length;
-    const pilarTotal = pilar.tasks.length;
-    const allDone    = pilarDone === pilarTotal;
-    const isCollapsed = collapsedState[pilar.id] || false;
-
+  PILARES.forEach(p => {
+    const pd = p.tasks.filter(t=>isChecked(key,t.id)).length;
+    const allDone = pd===p.tasks.length;
+    const isCol = collapsedState[p.id]||false;
     const div = document.createElement('div');
-    div.className = 'pilar' + (allDone ? ' all-done' : '') + (isCollapsed ? ' collapsed' : '');
-
-    const header = document.createElement('div');
-    header.className = 'pilar-header';
-    header.innerHTML = `
-      <div class="pilar-icon" style="background:${pilar.bg};color:${pilar.color}">${pilar.icon}</div>
+    div.className = 'pilar'+(allDone?' all-done':'')+(isCol?' collapsed':'');
+    const hdr = document.createElement('div');
+    hdr.className = 'pilar-header';
+    hdr.innerHTML = `
+      <div class="pilar-icon" style="background:${p.bg};color:${p.color}">${p.icon}</div>
       <div class="pilar-meta">
-        <div class="pilar-name">${pilar.name}</div>
-        <div class="pilar-score">${pilar.current} → ${pilar.target} / ${pilar.max}</div>
+        <div class="pilar-name">${p.name}</div>
+        <div class="pilar-score">${p.current} → ${p.target} / ${p.max}</div>
       </div>
-      <span class="pilar-badge ${allDone ? 'full' : ''}">${pilarDone}/${pilarTotal}</span>
-      <span class="chevron">▾</span>
-    `;
-    header.addEventListener('click', () => {
-      collapsedState[pilar.id] = !collapsedState[pilar.id];
-      render();
-    });
-
+      <span class="pilar-badge ${allDone?'full':''}">${pd}/${p.tasks.length}</span>
+      <span class="chevron">▾</span>`;
+    hdr.addEventListener('click', ()=>{ collapsedState[p.id]=!collapsedState[p.id]; render(); });
     const tasksDiv = document.createElement('div');
     tasksDiv.className = 'pilar-tasks';
-
-    pilar.tasks.forEach(task => {
-      const checked = isChecked(key, task.id);
+    p.tasks.forEach(task => {
+      const checked = isChecked(key,task.id);
       const item = document.createElement('div');
       item.className = 'task-item';
       item.innerHTML = `
-        <div class="check-box ${checked ? 'checked' : ''}"></div>
+        <div class="check-box ${checked?'checked':''}"></div>
         <div class="task-content">
-          <div class="task-text ${checked ? 'done' : ''}">${task.text}</div>
+          <div class="task-text ${checked?'done':''}">${task.text}</div>
           <div class="task-chips">
-            <span class="chip ${task.type}">${task.type === 'daily' ? 'diário' : 'semanal'}</span>
+            <span class="chip ${task.type}">${task.type==='daily'?'diário':'semanal'}</span>
             <span class="chip">~${task.mins} min</span>
           </div>
-        </div>
-      `;
-      item.addEventListener('click', () => toggle(key, task.id));
+        </div>`;
+      item.addEventListener('click', ()=>toggle(key, task.id));
       tasksDiv.appendChild(item);
     });
-
-    div.appendChild(header);
-    div.appendChild(tasksDiv);
+    div.appendChild(hdr); div.appendChild(tasksDiv);
     container.appendChild(div);
   });
 }
 
-// ── TOAST ──
+// CONTACTS
+function addContact() {
+  const name = document.getElementById('c-name').value.trim();
+  if (!name) { showToast('Nome obrigatório', 'err'); return; }
+  const type = document.getElementById('c-type').value;
+  const searched = document.getElementById('c-searched').value;
+  if (!appData.contacts) appData.contacts = [];
+  appData.contacts.unshift({ id:Date.now().toString(), name, type, searched, status:'pending', date:dateKey(0) });
+  document.getElementById('c-name').value = '';
+  document.getElementById('c-searched').value = '';
+  scheduleSave(); renderContacts();
+  showToast('Registrado!', 'ok');
+}
+function updateStatus(id, status) {
+  const c = (appData.contacts||[]).find(x=>x.id===id);
+  if (c) { c.status=status; scheduleSave(); renderContacts(); }
+}
+function deleteContact(id) {
+  appData.contacts = (appData.contacts||[]).filter(x=>x.id!==id);
+  scheduleSave(); renderContacts();
+}
+function setFilter(el, f) {
+  contactFilter = f;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderContacts();
+}
+function avatarColor(name) {
+  let h=0; for (let c of name) h=(h*31+c.charCodeAt(0))%AVATAR_COLORS.length;
+  return AVATAR_COLORS[Math.abs(h)%AVATAR_COLORS.length];
+}
+
+function renderContacts() {
+  // fill searched select
+  const sel = document.getElementById('c-searched');
+  if (sel) {
+    sel.innerHTML = '<option value="">Busca usada (opcional)</option>';
+    SEARCH_TITLES.forEach(t=>{
+      const o = document.createElement('option');
+      o.value=t.id; o.textContent=t.label; sel.appendChild(o);
+    });
+  }
+
+  // rotation
+  const dow = new Date().getDay();
+  const dayNames = ['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+  const el = document.getElementById('rotation-day-label');
+  if (el) el.textContent = dayNames[dow];
+  const rotList = document.getElementById('rotation-list');
+  if (rotList) {
+    rotList.innerHTML = '';
+    (ROTATION[dow]||[]).forEach(tid=>{
+      const t = SEARCH_TITLES.find(x=>x.id===tid);
+      if (!t) return;
+      const div = document.createElement('div');
+      div.className = 'rotation-item';
+      div.innerHTML = `<div class="rotation-dot"></div><span class="rotation-label">${t.label}</span><span class="rotation-type">${t.type}</span>`;
+      rotList.appendChild(div);
+    });
+  }
+
+  // list
+  let contacts = [...(appData.contacts||[])];
+  if (contactFilter==='recruiter'||contactFilter==='engineer'||contactFilter==='manager') {
+    contacts = contacts.filter(c=>c.type===contactFilter);
+  } else if (contactFilter==='pending'||contactFilter==='accepted'||contactFilter==='replied') {
+    contacts = contacts.filter(c=>c.status===contactFilter);
+  }
+  const countEl = document.getElementById('contacts-count');
+  if (countEl) countEl.textContent = (appData.contacts||[]).length+' total';
+  const list = document.getElementById('contacts-list');
+  if (!list) return;
+  list.innerHTML = '';
+  if (contacts.length===0) {
+    list.innerHTML = '<div class="empty-state">Nenhum contato ainda.<br>Adicione uma conexão acima.</div>';
+    return;
+  }
+  contacts.forEach(c=>{
+    const av = avatarColor(c.name);
+    const initials = c.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+    const searched = SEARCH_TITLES.find(t=>t.id===c.searched);
+    const item = document.createElement('div');
+    item.className = 'contact-item';
+    item.innerHTML = `
+      <div class="contact-avatar" style="background:${av.bg};color:${av.color}">${initials}</div>
+      <div class="contact-info">
+        <div class="contact-name">${c.name}</div>
+        <div class="contact-meta">
+          <span class="contact-tag tag-${c.type}">${c.type}</span>
+          <span class="contact-tag tag-${c.status}">${c.status==='pending'?'pendente':c.status==='accepted'?'aceito':'respondeu'}</span>
+          ${searched?`<span class="contact-tag" style="background:var(--surface2);color:var(--muted);border:1px solid var(--border2);font-size:10px;font-family:'DM Mono',monospace;padding:2px 8px;border-radius:20px">${searched.label}</span>`:''}
+          <span class="contact-date">${c.date}</span>
+        </div>
+      </div>
+      <div class="contact-actions">
+        ${c.status==='pending'?`<button class="status-btn" onclick="updateStatus('${c.id}','accepted')">aceito</button>`:''}
+        ${c.status==='accepted'?`<button class="status-btn" onclick="updateStatus('${c.id}','replied')">respondeu</button>`:''}
+        <button class="delete-btn" onclick="deleteContact('${c.id}')">✕</button>
+      </div>`;
+    list.appendChild(item);
+  });
+}
+
+// TITLES
+function getWeekKey() {
+  const d = new Date(); const diff = d.getDate()-d.getDay();
+  return new Date(d.setDate(diff)).toISOString().slice(0,10);
+}
+function toggleTitle(tid) {
+  const wk = getWeekKey();
+  if (!appData.titlesUsed) appData.titlesUsed={};
+  if (!appData.titlesUsed[wk]) appData.titlesUsed[wk]={};
+  appData.titlesUsed[wk][tid] = !appData.titlesUsed[wk][tid];
+  scheduleSave(); renderTitles();
+}
+function renderTitles() {
+  const wk = getWeekKey();
+  const used = (appData.titlesUsed||{})[wk]||{};
+  const count = Object.values(used).filter(Boolean).length;
+  const total = SEARCH_TITLES.length;
+  document.getElementById('titles-used-count').textContent = count+' / '+total;
+  document.getElementById('titles-bar').style.width = Math.round(count/total*100)+'%';
+  ['recruiter','engineer','manager'].forEach(type=>{
+    const grid = document.getElementById('grid-'+type);
+    if (!grid) return;
+    grid.innerHTML = '';
+    SEARCH_TITLES.filter(t=>t.type===type).forEach(t=>{
+      const isUsed = !!used[t.id];
+      const row = document.createElement('div');
+      row.className = 'title-row'+(isUsed?' used':'');
+      row.innerHTML = `
+        <div class="title-check"></div>
+        <span class="title-label">${t.label}</span>
+        <span class="title-type-badge badge-${t.type}">${t.type}</span>`;
+      row.addEventListener('click', ()=>toggleTitle(t.id));
+      grid.appendChild(row);
+    });
+  });
+}
+
+// TOAST
 function showToast(msg, type='') {
   const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.className = 'toast' + (type ? ' ' + type : '');
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2500);
+  t.textContent = msg; t.className = 'toast'+(type?' '+type:'');
+  t.classList.add('show'); setTimeout(()=>t.classList.remove('show'), 2500);
 }
 </script>
 </body>
